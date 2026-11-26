@@ -1,0 +1,4 @@
+{
+  "error": "invalid_input",
+  "message": "n_wanted and credits_each must be greater than 0."
+}

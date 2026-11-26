@@ -1,0 +1,76 @@
+{
+  "balance": 23,
+  "unlocked": [
+    {
+      "id": "gss:2024",
+      "title": "General Social Survey 2024",
+      "source": "gss",
+      "origin": "public",
+      "yearStart": 2024,
+      "yearEnd": 2024,
+      "country": "US",
+      "nRespondents": 3309,
+      "dataLevel": "rows",
+      "licence": null,
+      "sourceUrl": "https://gss.norc.org/"
+    }
+  ],
+  "ledger": [
+    {
+      "id": 1,
+      "at": "2026-11-18T10:00:00Z",
+      "reason": "signup",
+      "amount": 20,
+      "ref": "5a3f2c1e-9b8d-4e7f-a6c5-1d2e3f4a5b6c"
+    },
+    {
+      "id": 2,
+      "at": "2026-11-18T11:30:00Z",
+      "reason": "upload",
+      "amount": 15,
+      "ref": "upl:2f6b1c3e-8a41-4d2b-9c57-1e0d4a6b7f20"
+    },
+    {
+      "id": 3,
+      "at": "2026-11-19T08:05:00Z",
+      "reason": "download",
+      "amount": -10,
+      "ref": "gss:2024"
+    },
+    {
+      "id": 4,
+      "at": "2026-11-20T09:20:00Z",
+      "reason": "hold",
+      "amount": -10,
+      "ref": "frm:7c1e9a40-3b2d-4f6e-8d15-a2c4e6f80b19"
+    },
+    {
+      "id": 5,
+      "at": "2026-11-21T14:40:00Z",
+      "reason": "answer",
+      "amount": 5,
+      "ref": "frm:b3d5f7a9-1c2e-4a6b-8d0f-2e4a6c8e0a13"
+    },
+    {
+      "id": 6,
+      "at": "2026-11-22T16:00:00Z",
+      "reason": "curation",
+      "amount": 1,
+      "ref": "ess:11/trstplc|sikt:NSD2343/R5ocrecsm4c_3"
+    },
+    {
+      "id": 7,
+      "at": "2026-11-22T16:01:00Z",
+      "reason": "curation",
+      "amount": 1,
+      "ref": "ess:10/trstplc|sikt:NSD2343/R5ocrecsm4c_3"
+    },
+    {
+      "id": 8,
+      "at": "2026-11-22T16:02:00Z",
+      "reason": "curation",
+      "amount": 1,
+      "ref": "ess:11/trstprl|sikt:NSD2343/R5ocrecsm4a_7"
+    }
+  ]
+}

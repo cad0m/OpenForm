@@ -1,0 +1,219 @@
+{
+  "a": {
+    "id": "ess:10",
+    "title": "ESS round 10 - 2020. Democracy, Digital social contacts",
+    "source": "ess",
+    "origin": "public",
+    "yearStart": 2020,
+    "yearEnd": 2022,
+    "country": null,
+    "nRespondents": 37611,
+    "dataLevel": "counts",
+    "licence": null,
+    "sourceUrl": "https://doi.org/10.21338/NSD-ESS10-2020"
+  },
+  "b": {
+    "id": "ess:11",
+    "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+    "source": "ess",
+    "origin": "public",
+    "yearStart": 2023,
+    "yearEnd": 2024,
+    "country": null,
+    "nRespondents": 50116,
+    "dataLevel": "counts",
+    "licence": null,
+    "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+  },
+  "shared": [
+    {
+      "a": {
+        "id": "ess:10/trstplc",
+        "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+        "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+        "item": "the police",
+        "kind": "single",
+        "survey": {
+          "id": "ess:10",
+          "title": "ESS round 10 - 2020. Democracy, Digital social contacts",
+          "source": "ess",
+          "origin": "public",
+          "yearStart": 2020,
+          "yearEnd": 2022,
+          "country": null,
+          "nRespondents": 37611,
+          "dataLevel": "counts",
+          "licence": null,
+          "sourceUrl": "https://doi.org/10.21338/NSD-ESS10-2020"
+        }
+      },
+      "b": {
+        "id": "ess:11/trstplc",
+        "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+        "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+        "item": "the police",
+        "kind": "single",
+        "survey": {
+          "id": "ess:11",
+          "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+          "source": "ess",
+          "origin": "public",
+          "yearStart": 2023,
+          "yearEnd": 2024,
+          "country": null,
+          "nRespondents": 50116,
+          "dataLevel": "counts",
+          "licence": null,
+          "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+        }
+      },
+      "link": "same_wording",
+      "optionsA": [
+        {
+          "code": "0",
+          "label": "No trust at all",
+          "missing": false
+        },
+        {
+          "code": "1",
+          "label": "1",
+          "missing": false
+        },
+        {
+          "code": "2",
+          "label": "2",
+          "missing": false
+        },
+        {
+          "code": "3",
+          "label": "3",
+          "missing": false
+        },
+        {
+          "code": "4",
+          "label": "4",
+          "missing": false
+        },
+        {
+          "code": "5",
+          "label": "5",
+          "missing": false
+        },
+        {
+          "code": "6",
+          "label": "6",
+          "missing": false
+        },
+        {
+          "code": "7",
+          "label": "7",
+          "missing": false
+        },
+        {
+          "code": "8",
+          "label": "8",
+          "missing": false
+        },
+        {
+          "code": "9",
+          "label": "9",
+          "missing": false
+        },
+        {
+          "code": "10",
+          "label": "Complete trust",
+          "missing": false
+        },
+        {
+          "code": "77",
+          "label": "Refusal",
+          "missing": true
+        },
+        {
+          "code": "88",
+          "label": "Don't know",
+          "missing": true
+        },
+        {
+          "code": "99",
+          "label": "No answer",
+          "missing": true
+        }
+      ],
+      "optionsB": [
+        {
+          "code": "0",
+          "label": "No trust at all",
+          "missing": false
+        },
+        {
+          "code": "1",
+          "label": "1",
+          "missing": false
+        },
+        {
+          "code": "2",
+          "label": "2",
+          "missing": false
+        },
+        {
+          "code": "3",
+          "label": "3",
+          "missing": false
+        },
+        {
+          "code": "4",
+          "label": "4",
+          "missing": false
+        },
+        {
+          "code": "5",
+          "label": "5",
+          "missing": false
+        },
+        {
+          "code": "6",
+          "label": "6",
+          "missing": false
+        },
+        {
+          "code": "7",
+          "label": "7",
+          "missing": false
+        },
+        {
+          "code": "8",
+          "label": "8",
+          "missing": false
+        },
+        {
+          "code": "9",
+          "label": "9",
+          "missing": false
+        },
+        {
+          "code": "10",
+          "label": "Complete trust",
+          "missing": false
+        },
+        {
+          "code": "77",
+          "label": "Refusal",
+          "missing": true
+        },
+        {
+          "code": "88",
+          "label": "Don't know",
+          "missing": true
+        },
+        {
+          "code": "99",
+          "label": "No answer",
+          "missing": true
+        }
+      ]
+    }
+  ],
+  "onlyA": [],
+  "onlyB": []
+}

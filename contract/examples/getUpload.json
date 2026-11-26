@@ -1,0 +1,68 @@
+{
+  "id": "upl:2f6b1c3e-8a41-4d2b-9c57-1e0d4a6b7f20",
+  "title": "Student stress before exams (2026)",
+  "description": "Master's thesis survey, 212 students.",
+  "fileName": "stress_survey.csv",
+  "status": "needs_review",
+  "error": null,
+  "surveyId": null,
+  "mapping": [
+    {
+      "column": "How stressed do you feel before exams?",
+      "text": "How stressed do you feel before exams?",
+      "kind": "single",
+      "options": [
+        {
+          "code": "1",
+          "label": "Not at all",
+          "missing": false
+        },
+        {
+          "code": "2",
+          "label": "A little",
+          "missing": false
+        },
+        {
+          "code": "3",
+          "label": "Somewhat",
+          "missing": false
+        },
+        {
+          "code": "4",
+          "label": "Very",
+          "missing": false
+        },
+        {
+          "code": "5",
+          "label": "Extremely",
+          "missing": false
+        }
+      ],
+      "confidence": 0.94,
+      "confirmed": false
+    },
+    {
+      "column": "Hours of sleep per night",
+      "text": "Hours of sleep per night",
+      "kind": "numeric",
+      "options": [],
+      "confidence": 0.88,
+      "confirmed": false
+    },
+    {
+      "column": "Email",
+      "text": "Email",
+      "kind": "text",
+      "options": [],
+      "confidence": 0.99,
+      "confirmed": false
+    }
+  ],
+  "privacy": [
+    {
+      "column": "Email",
+      "problem": "Contains email addresses",
+      "action": null
+    }
+  ]
+}

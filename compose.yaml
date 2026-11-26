@@ -1,0 +1,44 @@
+# The shared stores every service talks to (contract/CONTRACT.md, "Containers and roles").
+# The services (web, api, worker, ml-worker, spark) are added here when their code exists.
+# Local development only: no passwords worth keeping, security off.
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: openform
+      POSTGRES_USER: ${POSTGRES_USER:-openform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openform}
+    ports: ["5432:5432"]
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openform} -d openform"]
+      interval: 5s
+      retries: 10
+
+  # The lake: one bucket "openform" with bronze/, silver/, gold/.
+  # MinIO stopped publishing official images in 2025; this is the community build of the same server.
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-openform}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-openform-local}
+    ports: ["9000:9000", "9001:9001"]   # S3 API, web console
+    volumes: [minio:/data]
+
+  # Search copy of the library (questions and surveys, with vectors).
+  opensearch:
+    image: opensearchproject/opensearch:3.10.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ["9200:9200"]
+    volumes: [opensearch:/usr/share/opensearch/data]
+
+volumes:
+  postgres:
+  minio:
+  opensearch:

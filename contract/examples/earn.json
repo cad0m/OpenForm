@@ -1,0 +1,57 @@
+{
+  "balance": 23,
+  "forms": [
+    {
+      "id": "frm:b3d5f7a9-1c2e-4a6b-8d0f-2e4a6c8e0a13",
+      "title": "Social media use among students",
+      "nQuestions": 12,
+      "creditsEach": 2,
+      "responderUrl": "https://docs.google.com/forms/d/e/1FAIpQLSotherExample/viewform"
+    }
+  ],
+  "pairs": [
+    {
+      "a": {
+        "id": "ess:11/trstplc",
+        "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+        "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+        "item": "the police",
+        "kind": "single",
+        "survey": {
+          "id": "ess:11",
+          "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+          "source": "ess",
+          "origin": "public",
+          "yearStart": 2023,
+          "yearEnd": 2024,
+          "country": null,
+          "nRespondents": 50116,
+          "dataLevel": "counts",
+          "licence": null,
+          "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+        }
+      },
+      "b": {
+        "id": "sikt:NSD2343/R5ocrecsm4c_3",
+        "text": "Please indicate on a score of 0-10 how much you personally trust each of these institutions. 0 means you do not trust the institution at all and 10 means you have complete trust. ... C. The police",
+        "stem": null,
+        "item": null,
+        "kind": "single",
+        "survey": {
+          "id": "sikt:NSD2343",
+          "title": "Norwegian Citizen Panel Round 5, 2015",
+          "source": "sikt",
+          "origin": "public",
+          "yearStart": 2015,
+          "yearEnd": 2015,
+          "country": "NO",
+          "nRespondents": 5451,
+          "dataLevel": "counts",
+          "licence": null,
+          "sourceUrl": "https://doi.org/10.18712/NSD-NSD2343-V11"
+        }
+      },
+      "score": 0.91
+    }
+  ]
+}

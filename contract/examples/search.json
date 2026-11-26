@@ -1,0 +1,213 @@
+{
+  "q": "trust in police",
+  "tab": "questions",
+  "groups": [
+    {
+      "survey": {
+        "id": "ess:11",
+        "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+        "source": "ess",
+        "origin": "public",
+        "yearStart": 2023,
+        "yearEnd": 2024,
+        "country": null,
+        "nRespondents": 50116,
+        "dataLevel": "counts",
+        "licence": null,
+        "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+      },
+      "questions": [
+        {
+          "id": "ess:11/trstplc",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "the police",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/trstprl",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...[country]'s parliament?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "[country]'s parliament",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        }
+      ]
+    },
+    {
+      "survey": {
+        "id": "sikt:NSD2343",
+        "title": "Norwegian Citizen Panel Round 5, 2015",
+        "source": "sikt",
+        "origin": "public",
+        "yearStart": 2015,
+        "yearEnd": 2015,
+        "country": "NO",
+        "nRespondents": 5451,
+        "dataLevel": "counts",
+        "licence": null,
+        "sourceUrl": "https://doi.org/10.18712/NSD-NSD2343-V11"
+      },
+      "questions": [
+        {
+          "id": "sikt:NSD2343/R5ocrecsm4c_3",
+          "text": "Please indicate on a score of 0-10 how much you personally trust each of these institutions. 0 means you do not trust the institution at all and 10 means you have complete trust. ... C. The police",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "sikt:NSD2343",
+            "title": "Norwegian Citizen Panel Round 5, 2015",
+            "source": "sikt",
+            "origin": "public",
+            "yearStart": 2015,
+            "yearEnd": 2015,
+            "country": "NO",
+            "nRespondents": 5451,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.18712/NSD-NSD2343-V11"
+          }
+        }
+      ]
+    },
+    {
+      "survey": {
+        "id": "gss:2024",
+        "title": "General Social Survey 2024",
+        "source": "gss",
+        "origin": "public",
+        "yearStart": 2024,
+        "yearEnd": 2024,
+        "country": "US",
+        "nRespondents": 3309,
+        "dataLevel": "rows",
+        "licence": null,
+        "sourceUrl": "https://gss.norc.org/"
+      },
+      "questions": [
+        {
+          "id": "gss:2024/polabuse",
+          "text": "Are there any situations you can imagine in which you would approve of a policeman striking an adult male citizen? A. Had said vulgar and obscene things to the policeman?",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "gss:2024",
+            "title": "General Social Survey 2024",
+            "source": "gss",
+            "origin": "public",
+            "yearStart": 2024,
+            "yearEnd": 2024,
+            "country": "US",
+            "nRespondents": 3309,
+            "dataLevel": "rows",
+            "licence": null,
+            "sourceUrl": "https://gss.norc.org/"
+          }
+        }
+      ]
+    }
+  ],
+  "surveys": [
+    {
+      "id": "ess:11",
+      "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+      "source": "ess",
+      "origin": "public",
+      "yearStart": 2023,
+      "yearEnd": 2024,
+      "country": null,
+      "nRespondents": 50116,
+      "dataLevel": "counts",
+      "licence": null,
+      "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+    },
+    {
+      "id": "sikt:NSD2343",
+      "title": "Norwegian Citizen Panel Round 5, 2015",
+      "source": "sikt",
+      "origin": "public",
+      "yearStart": 2015,
+      "yearEnd": 2015,
+      "country": "NO",
+      "nRespondents": 5451,
+      "dataLevel": "counts",
+      "licence": null,
+      "sourceUrl": "https://doi.org/10.18712/NSD-NSD2343-V11"
+    },
+    {
+      "id": "gss:2024",
+      "title": "General Social Survey 2024",
+      "source": "gss",
+      "origin": "public",
+      "yearStart": 2024,
+      "yearEnd": 2024,
+      "country": "US",
+      "nRespondents": 3309,
+      "dataLevel": "rows",
+      "licence": null,
+      "sourceUrl": "https://gss.norc.org/"
+    }
+  ],
+  "total": 4,
+  "page": 1,
+  "pages": 1,
+  "facets": {
+    "source": [
+      {
+        "value": "ess",
+        "count": 2
+      },
+      {
+        "value": "sikt",
+        "count": 1
+      },
+      {
+        "value": "gss",
+        "count": 1
+      }
+    ],
+    "kind": [
+      {
+        "value": "single",
+        "count": 4
+      }
+    ],
+    "dataLevel": [
+      {
+        "value": "counts",
+        "count": 3
+      },
+      {
+        "value": "rows",
+        "count": 1
+      }
+    ]
+  }
+}

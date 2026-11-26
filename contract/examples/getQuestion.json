@@ -1,0 +1,208 @@
+{
+  "question": {
+    "id": "ess:11/trstplc",
+    "surveyId": "ess:11",
+    "varName": "trstplc",
+    "section": "Politics",
+    "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+    "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+    "item": "the police",
+    "kind": "single"
+  },
+  "survey": {
+    "id": "ess:11",
+    "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+    "source": "ess",
+    "origin": "public",
+    "yearStart": 2023,
+    "yearEnd": 2024,
+    "country": null,
+    "nRespondents": 50116,
+    "dataLevel": "counts",
+    "licence": null,
+    "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+  },
+  "options": [
+    {
+      "code": "0",
+      "label": "No trust at all",
+      "missing": false
+    },
+    {
+      "code": "1",
+      "label": "1",
+      "missing": false
+    },
+    {
+      "code": "2",
+      "label": "2",
+      "missing": false
+    },
+    {
+      "code": "3",
+      "label": "3",
+      "missing": false
+    },
+    {
+      "code": "4",
+      "label": "4",
+      "missing": false
+    },
+    {
+      "code": "5",
+      "label": "5",
+      "missing": false
+    },
+    {
+      "code": "6",
+      "label": "6",
+      "missing": false
+    },
+    {
+      "code": "7",
+      "label": "7",
+      "missing": false
+    },
+    {
+      "code": "8",
+      "label": "8",
+      "missing": false
+    },
+    {
+      "code": "9",
+      "label": "9",
+      "missing": false
+    },
+    {
+      "code": "10",
+      "label": "Complete trust",
+      "missing": false
+    },
+    {
+      "code": "77",
+      "label": "Refusal",
+      "missing": true
+    },
+    {
+      "code": "88",
+      "label": "Don't know",
+      "missing": true
+    },
+    {
+      "code": "99",
+      "label": "No answer",
+      "missing": true
+    }
+  ],
+  "distributions": [
+    {
+      "by": "all",
+      "group": "all",
+      "counts": {
+        "0": 2252,
+        "1": 967,
+        "2": 1887,
+        "3": 2656,
+        "4": 2916,
+        "5": 6406,
+        "6": 5455,
+        "7": 8226,
+        "8": 9559,
+        "9": 5527,
+        "10": 3690,
+        "77": 88,
+        "88": 482,
+        "99": 5
+      }
+    },
+    {
+      "by": "country",
+      "group": "FR",
+      "counts": {
+        "0": 61,
+        "1": 12,
+        "2": 53,
+        "3": 71,
+        "4": 72,
+        "5": 271,
+        "6": 229,
+        "7": 361,
+        "8": 397,
+        "9": 135,
+        "10": 105,
+        "88": 4
+      }
+    },
+    {
+      "by": "country",
+      "group": "GB",
+      "counts": {
+        "0": 81,
+        "1": 35,
+        "2": 71,
+        "3": 102,
+        "4": 123,
+        "5": 241,
+        "6": 213,
+        "7": 289,
+        "8": 290,
+        "9": 126,
+        "10": 92,
+        "77": 1,
+        "88": 20
+      }
+    }
+  ],
+  "sameWording": [
+    {
+      "id": "ess:10/trstplc",
+      "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+      "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+      "item": "the police",
+      "kind": "single",
+      "survey": {
+        "id": "ess:10",
+        "title": "ESS round 10 - 2020. Democracy, Digital social contacts",
+        "source": "ess",
+        "origin": "public",
+        "yearStart": 2020,
+        "yearEnd": 2022,
+        "country": null,
+        "nRespondents": 37611,
+        "dataLevel": "counts",
+        "licence": null,
+        "sourceUrl": "https://doi.org/10.21338/NSD-ESS10-2020"
+      }
+    }
+  ],
+  "similar": [
+    {
+      "question": {
+        "id": "sikt:NSD2343/R5ocrecsm4c_3",
+        "text": "Please indicate on a score of 0-10 how much you personally trust each of these institutions. 0 means you do not trust the institution at all and 10 means you have complete trust. ... C. The police",
+        "stem": null,
+        "item": null,
+        "kind": "single",
+        "survey": {
+          "id": "sikt:NSD2343",
+          "title": "Norwegian Citizen Panel Round 5, 2015",
+          "source": "sikt",
+          "origin": "public",
+          "yearStart": 2015,
+          "yearEnd": 2015,
+          "country": "NO",
+          "nRespondents": 5451,
+          "dataLevel": "counts",
+          "licence": null,
+          "sourceUrl": "https://doi.org/10.18712/NSD-NSD2343-V11"
+        }
+      },
+      "score": 0.91,
+      "status": "suggested"
+    }
+  ],
+  "access": {
+    "kind": "distributions",
+    "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+  }
+}

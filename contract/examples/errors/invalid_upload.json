@@ -1,0 +1,4 @@
+{
+  "error": "invalid_upload",
+  "message": "The file is not a CSV with question text in the header row."
+}

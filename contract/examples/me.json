@@ -1,0 +1,23 @@
+{
+  "signedIn": true,
+  "name": "Test Student",
+  "email": "test.student@gmail.com",
+  "balance": 23,
+  "notices": [
+    {
+      "id": "n1",
+      "type": "answers",
+      "text": "4 new answers on your form",
+      "href": "/forms/frm:7c1e9a40-3b2d-4f6e-8d15-a2c4e6f80b19",
+      "read": false
+    }
+  ],
+  "settings": {
+    "shareAnswersByDefault": true,
+    "notices": {
+      "answers": true,
+      "requests": true,
+      "uploads": true
+    }
+  }
+}

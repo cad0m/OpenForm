@@ -1,0 +1,73 @@
+{
+  "survey": {
+    "id": "ess:11",
+    "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+    "source": "ess",
+    "origin": "public",
+    "yearStart": 2023,
+    "yearEnd": 2024,
+    "country": null,
+    "nRespondents": 50116,
+    "dataLevel": "counts",
+    "licence": null,
+    "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+  },
+  "abstract": "Round 11 of the European Social Survey: attitudes, beliefs and behaviour across European countries.",
+  "keywords": [
+    "trust",
+    "politics",
+    "health",
+    "gender"
+  ],
+  "sections": [
+    {
+      "name": "Politics",
+      "questions": [
+        {
+          "id": "ess:11/trstprl",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...[country]'s parliament?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "[country]'s parliament",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/trstplc",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "the police",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        }
+      ]
+    }
+  ],
+  "access": {
+    "kind": "distributions",
+    "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+  }
+}
