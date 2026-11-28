@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
-import type { Access, DataLevel, Distribution, Kind, Option, QuestionRef, SurveySummary } from '@contract/api'
+import { Link, useCanGoBack, useRouter } from '@tanstack/react-router'
+import { animate, motion, useMotionValue, useTransform } from 'motion/react'
+import type { Access, DataLevel, Distribution, Kind, Option, QuestionPage, QuestionRef, SurveySummary } from '@contract/api'
 import { api } from '../api'
 
 export const LEVEL: Record<DataLevel, string> = { rows: 'Full data', counts: 'Answer counts only', none: 'Questions only' }
@@ -12,6 +13,57 @@ const SOURCE: Record<string, string> = {
   twin2k: 'Twin-2K-500', upload: 'Shared by a user', openform: 'Made on OpenForm',
 }
 export const sourceName = (s: SurveySummary) => SOURCE[s.source] ?? s.source
+const regions = new Intl.DisplayNames(['en'], { type: 'region' })
+// A malformed code makes Intl throw; show the code rather than break the page.
+export const country = (code: string) => { try { return regions.of(code) ?? code } catch { return code } }
+
+export function GoogleMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 18 18" aria-hidden>
+      <path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5Z" />
+      <path fill="#34A853" d="M9 18c2.4 0 4.5-.8 5.9-2.2L12 13.6c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H1v2.3A9 9 0 0 0 9 18Z" />
+      <path fill="#FBBC05" d="M4 10.7a5.4 5.4 0 0 1 0-3.4V5H1a9 9 0 0 0 0 8l3-2.3Z" />
+      <path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 1 5l3 2.3c.7-2.1 2.7-3.7 5-3.7Z" />
+    </svg>
+  )
+}
+
+// A number that counts up to its value when it appears (and moves to a new value when it changes).
+export function CountUp({ value }: { value: number }) {
+  const mv = useMotionValue(0)
+  const shown = useTransform(mv, v => Math.round(v).toLocaleString('en'))
+  useEffect(() => { const run = animate(mv, value, { duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }); return () => run.stop() }, [mv, value])
+  return <motion.span>{shown}</motion.span>
+}
+
+// A ring that draws itself to a share between 0 and 1, with its label in the middle.
+export function Ring({ share, children }: { share: number; children: ReactNode }) {
+  return (
+    <span className="ring">
+      <svg viewBox="0 0 44 44" aria-hidden>
+        <circle cx="22" cy="22" r="19" className="ring-track" />
+        <motion.circle cx="22" cy="22" r="19" className="ring-fill" initial={{ pathLength: 0 }}
+          animate={{ pathLength: Math.min(1, Math.max(0.001, share)) }} transition={{ duration: 1.2, ease: [0.2, 0.8, 0.2, 1] }} />
+      </svg>
+      <span className="ring-text">{children}</span>
+    </span>
+  )
+}
+
+// Back to where the visitor came from (search results, a survey…), or to search when the link was opened directly.
+export function Back() {
+  const router = useRouter()
+  if (useCanGoBack()) return <button type="button" className="back" onClick={() => router.history.back()}>← Back</button>
+  return <Link to="/search" search={{ q: '' }} className="back">← Search</Link>
+}
+
+// The searched words (3+ letters, any case) highlighted wherever they appear, also inside longer words.
+export function Marked({ text, q }: { text: string; q: string }) {
+  const words = q.split(/\s+/).filter(w => w.length > 2).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  if (!words.length) return text
+  const re = new RegExp(`(${words.join('|')})`, 'gi')
+  return text.split(re).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))
+}
 
 export function LevelTag({ level }: { level: DataLevel }) {
   return <span className={`tag level-${level}`}><span className="dot" />{LEVEL[level]}</span>
@@ -56,7 +108,7 @@ export function years(s: SurveySummary) {
 export function SurveyMeta({ s }: { s: SurveySummary }) {
   return (
     <div className="meta">
-      <span className="src">{sourceName(s)}</span><span>{years(s)}</span><span>{s.country ?? 'Several countries'}</span>
+      <span className="src">{sourceName(s)}</span><span>{years(s)}</span><span>{s.country ? country(s.country) : 'Several countries'}</span>
       <span>{s.nRespondents?.toLocaleString('en') ?? '?'} people</span>
     </div>
   )
@@ -78,7 +130,7 @@ export function QuestionText({ q }: { q: Pick<QuestionRef, 'text' | 'stem' | 'it
 }
 
 // An own question of a draft survey has no page yet (its survey is created, with no data until published).
-const isDraftOwn = (q: QuestionRef) => q.survey.origin === 'created' && q.survey.dataLevel === 'none'
+export const isDraftOwn = (q: QuestionRef) => q.survey.origin === 'created' && q.survey.dataLevel === 'none'
 
 export function QuestionLink({ q }: { q: QuestionRef }) {
   if (isDraftOwn(q)) return <span className="qlink"><QuestionText q={q} /></span>
@@ -109,6 +161,61 @@ export function Bars({ d, options }: { d: Distribution; options: Option[] }) {
   )
 }
 
+// Real answers only ("Don't know" and the like left out); with no options known, every code counts.
+export function realCounts(d: Distribution, options: Option[]) {
+  const valid = new Set(options.filter(o => !o.missing).map(o => o.code))
+  const counts = valid.size ? Object.fromEntries(Object.entries(d.counts).filter(([c]) => valid.has(c))) : d.counts
+  return { ...d, counts }
+}
+
+// The most common answer of a distribution: its label, its share in %, and the number of answers.
+export function topAnswer(d: Distribution, options: Option[]) {
+  const total = Object.values(d.counts).reduce((a, b) => a + b, 0)
+  const [code, n] = Object.entries(d.counts).reduce((a, b) => (b[1] > a[1] ? b : a), ['', 0])
+  return { code, label: options.find(o => o.code === code)?.label ?? code, share: (100 * n) / (total || 1), total }
+}
+
+// The most common real answer, as one big figure: "19% chose 8".
+export function TopAnswer({ d, options }: { d: Distribution; options: Option[] }) {
+  const top = topAnswer(d, options)
+  return (
+    <div className="top-answer">
+      <b>{top.share.toFixed(0)}%</b>
+      <span>chose <strong>{top.label}</strong>, the most common answer</span>
+    </div>
+  )
+}
+
+// A numbered scale (0–10, 1–5…): only its two ends have words, the middle labels are plain numbers.
+export const isScale = (o: Option[]) => o.length >= 5 && o.slice(1, -1).every(x => /^\d+$/.test(x.label))
+// The number printed in a scale's box: the label's own number ("0 not at all" → 0), else the code.
+export const boxNumber = (o: Option) => o.label.match(/^\d+/)?.[0] ?? o.code
+export const whole = (p: QuestionPage) => p.distributions.find(x => x.by === 'all') ?? p.distributions[0]
+
+// How the whole survey answered: the most common real answer, or nothing when only the wording is shared.
+export function mostCommon(p: QuestionPage) {
+  const d = whole(p)
+  return d ? topAnswer(realCounts(d, p.options), p.options) : null
+}
+export type Top = ReturnType<typeof mostCommon>
+export const pencil = (top: Top, code: string) => (top?.code === code ? { className: 'top', title: `${top.share.toFixed(0)}% chose ${top.label}` } : {})
+
+// The answer space exactly as the respondent saw it, with the most common answer pencilled in sage:
+// boxes for a scale, circles or squares for choices, a line to write on.
+export function Response({ kind, options, top, compact = false }: { kind: Kind; options: Option[]; top: Top; compact?: boolean }) {
+  const shown = options.filter(o => !o.missing)
+  if ((kind !== 'single' && kind !== 'multi') || !shown.length) return <div className="ans-line" aria-label={`${kind} answer`} />
+  if (isScale(shown)) {
+    return (
+      <div className={compact ? 'ans-scale compact' : 'ans-scale'}>
+        <div className="ans-boxes">{shown.map(o => <span key={o.code} {...pencil(top, o.code)}>{boxNumber(o)}</span>)}</div>
+        <div className="ans-ends"><span>{shown[0].label}</span><span>{shown.at(-1)!.label}</span></div>
+      </div>
+    )
+  }
+  return <ul className={`ans-choices ${kind}${compact ? ' compact' : ''}`}>{shown.map(o => <li key={o.code} {...pencil(top, o.code)}><i aria-hidden />{o.label}</li>)}</ul>
+}
+
 // The question as a respondent sees it: choices for single/multi, a blank line otherwise. Missing codes are not shown to respondents.
 export function AnswerFormat({ kind, options }: { kind: Kind; options: Option[] }) {
   const shown = options.filter(o => !o.missing)
@@ -120,7 +227,7 @@ export function AnswerFormat({ kind, options }: { kind: Kind; options: Option[] 
   )
 }
 
-const LIMIT = 60
+export const LIMIT = 60 // questions in one draft survey
 
 // Adds questions to a draft survey: the remembered target, else the first draft, else a new draft named after
 // the search text or the survey title. The api appends on its side, so two quick adds never lose a question.

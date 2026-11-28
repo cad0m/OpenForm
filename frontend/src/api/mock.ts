@@ -25,6 +25,7 @@ import me from '@contract/examples/me.json'
 import meSignedOut from '@contract/examples/me_signed_out.json'
 import search from '@contract/examples/search.json'
 import wallet from '@contract/examples/wallet.json'
+import demoAnswers from './demo-answers.json'
 import conflict from '@contract/examples/errors/conflict.json'
 import invalidInput from '@contract/examples/errors/invalid_input.json'
 import invalidUpload from '@contract/examples/errors/invalid_upload.json'
@@ -98,6 +99,16 @@ function setList(d: Draft, list: QuestionRef[], added: number): FormQuestionsRes
   return { version: d.form.version, added }
 }
 
+// The demo survey (real ESS round 11 questions in getSurvey.json) answers with each question's own options and
+// counts; any other id gets the getQuestion example. Built from Silver by a one-off script, not kept in sync.
+type DemoAnswer = Pick<QuestionPage, 'question' | 'options' | 'distributions'>
+function questionMock(id: string): QuestionPage {
+  const demo = (demoAnswers as Record<string, DemoAnswer>)[id]
+  const example = getQuestion as QuestionPage
+  if (!demo || id === example.question.id) return example
+  return { ...example, ...demo, survey: (getSurvey as SurveyPage).survey, sameWording: [], similar: [] }
+}
+
 // ---------- search: filters and pages the example questions, 2 per page ----------
 
 function searchMock(p: Parameters<OpenFormAPI['search']>[0]): SearchResult {
@@ -133,7 +144,7 @@ const mockApi: OpenFormAPI = {
   markNoticesSeen: () => { sessionStorage.setItem('mockNoticesSeen', '1'); return nothing() },
   home: () => answer<Home>(home),
   search: p => answer<SearchResult>(searchMock(p)),
-  getQuestion: () => answer<QuestionPage>(getQuestion),
+  getQuestion: id => answer<QuestionPage>(questionMock(id)),
   getSurvey: () => answer<SurveyPage>(getSurvey),
   compare: () => answer<ComparePage>(compare),
   wallet: () => answer<WalletPage>(wallet),

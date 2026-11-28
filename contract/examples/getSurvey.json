@@ -21,8 +21,113 @@
   ],
   "sections": [
     {
+      "name": "Media and social trust",
+      "questions": [
+        {
+          "id": "ess:11/nwspol",
+          "text": "On a typical day, about how much time do you spend watching, reading or listening to news about politics and current affairs?",
+          "stem": null,
+          "item": null,
+          "kind": "numeric",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/netusoft",
+          "text": "People can use the internet on different devices such as computers, tablets and smartphones. How often do you use the internet on these or any other devices, whether for work or personal use?",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/ppltrst",
+          "text": "Using this card, generally speaking, would you say that most people can be trusted, or that you can't be too careful in dealing with people? Please tell me on a score of 0 to 10, where 0 means you can't be too careful and 10 means that most people can be trusted.",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/pplfair",
+          "text": "Using this card, do you think that most people would try to take advantage of you if they got the chance, or would they try to be fair?",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        }
+      ]
+    },
+    {
       "name": "Politics",
       "questions": [
+        {
+          "id": "ess:11/polintr",
+          "text": "How interested would you say you are in politics - are you...",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
         {
           "id": "ess:11/trstprl",
           "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...[country]'s parliament?",
@@ -44,10 +149,160 @@
           }
         },
         {
+          "id": "ess:11/trstlgl",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the legal system?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "the legal system",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
           "id": "ess:11/trstplc",
           "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...the police?",
           "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
           "item": "the police",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/trstplt",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...politicians?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "politicians",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/trstprt",
+          "text": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly... ...political parties?",
+          "stem": "Using this card, please tell me on a score of 0-10 how much you personally trust each of the institutions I read out. 0 means you do not trust an institution at all, and 10 means you have complete trust. Firstly...",
+          "item": "political parties",
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subjective well-being",
+      "questions": [
+        {
+          "id": "ess:11/happy",
+          "text": "Taking all things together, how happy would you say you are?",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/sclmeet",
+          "text": "Using this card, how often do you meet socially with friends, relatives or work colleagues?",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        },
+        {
+          "id": "ess:11/health",
+          "text": "How is your health in general? Would you say it is...",
+          "stem": null,
+          "item": null,
+          "kind": "single",
+          "survey": {
+            "id": "ess:11",
+            "title": "ESS round 11 - 2023. Social inequalities in health, Gender in contemporary Europe",
+            "source": "ess",
+            "origin": "public",
+            "yearStart": 2023,
+            "yearEnd": 2024,
+            "country": null,
+            "nRespondents": 50116,
+            "dataLevel": "counts",
+            "licence": null,
+            "sourceUrl": "https://doi.org/10.21338/ess11-2023"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Experience of COVID-19",
+      "questions": [
+        {
+          "id": "ess:11/vacc19",
+          "text": "Have you received at least one dose of a vaccine against coronavirus?",
+          "stem": null,
+          "item": null,
           "kind": "single",
           "survey": {
             "id": "ess:11",

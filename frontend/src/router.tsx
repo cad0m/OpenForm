@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { createRootRoute, createRoute, createRouter, Link, Outlet, redirect } from '@tanstack/react-router'
+import { createRootRoute, createRoute, createRouter, Link, Outlet, redirect, useLocation } from '@tanstack/react-router'
 import type { DataLevel, Kind } from '@contract/api'
 import { api } from './api'
 import { ComparePage } from './pages/compare'
 import { EarnPage } from './pages/earn'
+import { LandingPage } from './pages/landing'
 import { FormBuilderPage } from './pages/form-builder'
 import { FormsPage } from './pages/forms'
 import { QuestionPage } from './pages/question'
@@ -15,19 +16,22 @@ import { ProfilePage } from './pages/profile'
 import { UploadPage, UploadReviewPage } from './pages/upload'
 
 function Layout() {
+  const path = useLocation({ select: l => l.pathname })
+  const landing = path === '/' // the landing page draws its own header
   const me = useQuery({ queryKey: ['me'], queryFn: () => api.me() })
   const user = me.data?.signedIn ? me.data : null // an error on `me` counts as signed out
   // The survey being built ("+ Add" fills it): the remembered target, else the newest draft.
   const forms = useQuery({ queryKey: ['forms'], queryFn: () => api.listForms(), enabled: !!user })
   const drafts = forms.data?.filter(f => f.status === 'draft') ?? []
   const draft = drafts.find(d => d.id === localStorage.getItem('addTarget')) ?? drafts[0]
+  if (landing) return <Outlet />
   return (
     <>
       <header className="topbar">
         <div className="container"><div>
-          <Link to="/" search={{ q: '' }} className="brand"><span className="brand-mark" aria-hidden />OpenForm</Link>
+          <Link to="/" className="brand"><span className="brand-mark" aria-hidden />OpenForm</Link>
           <nav className="nav" aria-label="Main">
-            <Link to="/" search={{ q: '' }} activeOptions={{ exact: true, includeSearch: false }}>Search</Link>
+            <Link to="/search" search={{ q: '' }} activeOptions={{ exact: true, includeSearch: false }}>Search</Link>
             <Link to="/forms">Build a survey</Link>
             <Link to="/upload">Share data</Link>
             <Link to="/earn">Earn</Link>
@@ -42,7 +46,7 @@ function Layout() {
                   {user.notices.some(n => !n.read) && <span className="notice-dot" aria-label="New notices" />}
                 </Link>
               </>
-            ) : !me.isPending && (
+            ) : !me.isPending && path !== '/signin' && (
               <button className="btn sm" onClick={() => api.signIn(location.pathname + location.search)}>Sign in</button>
             )}
           </div>
@@ -69,7 +73,7 @@ function NotFound() {
       <span className="eyebrow">404</span>
       <h1>Page not found.</h1>
       <p className="lede">This address does not match any page.</p>
-      <div><Link to="/" search={{ q: '' }} className="btn"><span className="arrow">Back to search</span></Link></div>
+      <div><Link to="/search" search={{ q: '' }} className="btn"><span className="arrow">Back to search</span></Link></div>
     </div>
   )
 }
@@ -78,10 +82,11 @@ const text = (value: unknown) => (typeof value === 'string' ? value : '')
 const KINDS: Kind[] = ['single', 'multi', 'numeric', 'text', 'date']
 const LEVELS: DataLevel[] = ['rows', 'counts', 'none']
 
-// Search: q, plus the optional filters and page (optional, so links that only set q stay valid).
-type SearchState = { q: string; source?: string; kind?: Kind; dataLevel?: DataLevel; page?: number }
+// Search: q, plus the optional tab, filters and page (optional, so links that only set q stay valid).
+type SearchState = { q: string; tab?: 'surveys'; source?: string; kind?: Kind; dataLevel?: DataLevel; page?: number }
 const searchState = (s: Record<string, unknown>): SearchState => ({
   q: text(s.q),
+  tab: s.tab === 'surveys' ? 'surveys' : undefined,
   source: text(s.source) || undefined,
   kind: KINDS.find(k => k === s.kind),
   dataLevel: LEVELS.find(l => l === s.dataLevel),
@@ -90,7 +95,8 @@ const searchState = (s: Record<string, unknown>): SearchState => ({
 
 const root = createRootRoute({ component: Layout, notFoundComponent: NotFound })
 const routes = [
-  createRoute({ getParentRoute: () => root, path: '/', component: SearchPage, validateSearch: searchState }),
+  createRoute({ getParentRoute: () => root, path: '/', component: LandingPage }),
+  createRoute({ getParentRoute: () => root, path: '/search', component: SearchPage, validateSearch: searchState }),
   // Catch-all: a question id contains "/" (ess:11/trstplc).
   createRoute({ getParentRoute: () => root, path: '/questions/$', component: QuestionPage }),
   createRoute({ getParentRoute: () => root, path: '/surveys/$id', component: SurveyPage }),
@@ -106,6 +112,8 @@ const routes = [
   // The old credits page is now the Credits section of the profile.
   createRoute({ getParentRoute: () => root, path: '/wallet', beforeLoad: () => { throw redirect({ to: '/profile', hash: 'credits' }) } }),
   createRoute({ getParentRoute: () => root, path: '/signin', component: SignInPage }),
+  // The landing page lived here before it became the home page.
+  createRoute({ getParentRoute: () => root, path: '/welcome', beforeLoad: () => { throw redirect({ to: '/' }) } }),
 ]
 
 export const router = createRouter({ routeTree: root.addChildren(routes) })

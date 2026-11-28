@@ -1,0 +1,59 @@
+/* Your surveys (/forms): a dark forest start panel (the landing's dark sections), then each survey as a sheet
+   with a ruled preview of its questions, its stamp and how far it got. */
+.pg-forms { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 62rem; margin: 0 auto; }
+.pg-forms::before { content: ''; position: absolute; z-index: -1; inset: -2.5rem -14rem auto; height: 22rem; pointer-events: none;
+  background: radial-gradient(34rem 15rem at 80% 10%, rgb(125 116 184 / 13%), transparent 70%), radial-gradient(30rem 13rem at 15% 50%, rgb(74 117 102 / 9%), transparent 70%); }
+main.page:has(.pg-forms) { overflow-x: clip; }
+.fm-head { display: grid; gap: 0.3rem; }
+.fm-head h1 { font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); }
+
+/* the start panel, dark like the landing's closing section */
+.fm-start { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 0.9rem; padding: clamp(1.4rem, 1rem + 2vw, 2.25rem); border-radius: 18px; background: var(--forest); color: #f6f4ef; box-shadow: 0 30px 60px -34px rgb(38 50 46 / 70%); }
+.fm-start::before { content: ''; position: absolute; z-index: -1; inset: -40% -10% auto 40%; height: 26rem; background: radial-gradient(closest-side, rgb(125 116 184 / 38%), transparent); pointer-events: none; }
+.fm-start::after { content: ''; position: absolute; z-index: -1; inset: auto 50% -55% -15%; height: 22rem; background: radial-gradient(closest-side, rgb(74 117 102 / 55%), transparent); pointer-events: none; }
+.fm-label { font: 400 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.15 var(--display); letter-spacing: -0.03em; color: #fff; }
+.fm-start .prompt { max-width: 44rem; border-color: transparent; box-shadow: 0 18px 40px -20px rgb(0 0 0 / 55%); }
+.fm-start .prompt:focus-within { box-shadow: 0 0 0 4px rgb(157 188 175 / 45%); }
+.fm-start .btn.accent { background: var(--accent); }
+.fm-start .muted { color: rgb(246 244 239 / 70%); }
+.fm-journey { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.8125rem; color: rgb(246 244 239 / 82%); }
+.fm-journey li { display: flex; align-items: center; gap: 0.45rem; }
+.fm-journey b { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgb(201 195 230 / 22%); font: 600 0.6875rem var(--mono); color: #d9d4f0; }
+.fm-start .alert { background: #fff; }
+
+/* the surveys, as sheets */
+.fm-yours { display: grid; gap: 0.9rem; }
+.fm-yours h2 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); }
+.fm-sheets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.4rem; }
+.fm-sheets li { position: relative; isolation: isolate; }
+.fm-sheet { position: relative; display: grid; gap: 0.55rem; height: 100%; padding: 1.25rem 1.3rem 1.15rem; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(43 48 46 / 5%), 0 18px 36px -28px rgb(43 48 46 / 30%); text-decoration: none; color: var(--text); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; }
+.fm-sheet::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 8px 8px 0 0; background: var(--line-2); }
+.fm-sheet.published::before { background: var(--accent); }
+.fm-sheet.closed::before { background: #a8564a; }
+.fm-sheet::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; border: 1px solid var(--line); background: var(--paper-2); transform: translate(5px, 5px) rotate(0.6deg); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fm-sheet:hover { transform: translateY(-5px) rotate(-0.5deg); box-shadow: 0 1px 2px rgb(43 48 46 / 5%), 0 30px 50px -26px rgb(43 48 46 / 40%); }
+.fm-sheet:hover::after { transform: translate(10px, 5px) rotate(2.4deg); }
+.fm-stamp { justify-self: start; padding: 0.15rem 0.6rem; border: 2px solid var(--text-3); border-radius: 5px; font: 700 0.6875rem var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); transform: rotate(-3deg); }
+.fm-stamp.published { border-color: var(--accent); color: var(--accent); }
+.fm-stamp.closed { border-color: #a8564a; color: #a8564a; }
+.fm-title { font: 400 1.35rem/1.2 var(--display); letter-spacing: -0.02em; transition: color 0.2s; }
+.fm-sheet:hover .fm-title { color: var(--accent-dark); }
+.fm-meta { font-size: 0.8125rem; color: var(--text-3); }
+/* the ruled preview: one short line per question */
+.fm-lines { display: grid; gap: 0.35rem; margin: 0.35rem 0 0.15rem; padding: 0.6rem 0 0.2rem; border-top: 3px double var(--line); }
+.fm-lines i { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: 0.4rem; }
+.fm-lines i::after { content: ''; height: 0.4rem; border-radius: 3px; background: var(--surface-2); }
+.fm-lines i:nth-child(2)::after { width: 82%; }
+.fm-lines i:nth-child(3)::after { width: 66%; }
+.fm-lines i:nth-child(4)::after { width: 74%; }
+.fm-lines i:nth-child(5)::after { width: 52%; }
+.fm-lines b { font: 600 0.625rem var(--mono); color: var(--accent); }
+.fm-lines em { font-size: 0.75rem; color: var(--text-3); }
+.fm-stage { font: 500 0.6875rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); }
+.fm-dots { display: flex; gap: 0.3rem; }
+.fm-dots i { flex: 1; height: 5px; border-radius: 999px; background: var(--surface-2); transform-origin: left; }
+.fm-dots i.on { background: var(--accent); }
+.fm-next { font-size: 0.875rem; font-weight: 500; color: var(--accent-dark); }
+.fm-next span { display: inline-block; transition: transform 0.25s; }
+.fm-sheet:hover .fm-next span { transform: translateX(4px); }
+.fm-empty { padding: 1.75rem; border-radius: 10px; border: 1px dashed var(--line-2); display: grid; gap: 0.25rem; }

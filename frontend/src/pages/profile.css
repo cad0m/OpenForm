@@ -1,0 +1,140 @@
+/* Profile (scoped to .pg-profile): who you are, your credits as a dark band, your badges full width (earned in
+   colour, the rest in grey with how to earn them), then your library and your notifications side by side. */
+.pg-profile { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 66rem; margin: 0 auto; }
+.pg-profile::before { content: ''; position: absolute; z-index: -1; inset: -2.5rem -14rem auto; height: 22rem; pointer-events: none;
+  background: radial-gradient(34rem 15rem at 80% 10%, rgb(125 116 184 / 13%), transparent 70%), radial-gradient(30rem 13rem at 15% 50%, rgb(74 117 102 / 9%), transparent 70%); }
+main.page:has(.pg-profile) { overflow-x: clip; }
+.pg-profile h2 em { font-style: normal; color: var(--accent); }
+
+/* ---------- head ---------- */
+.pf-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+.pf-avatar { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); font: 600 1.05rem var(--mono); color: #fff; }
+.pf-head h1 { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); }
+.pf-head .muted { font-size: 0.875rem; overflow-wrap: anywhere; }
+.pf-out { display: grid; gap: 0.6rem; justify-items: start; max-width: 36rem; }
+
+/* ---------- the credits band ---------- */
+.pf-band { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.4fr); align-items: center; gap: 1.5rem 2.5rem; padding: clamp(1.4rem, 1rem + 2vw, 2.25rem); border-radius: 18px; background: var(--forest); color: #f6f4ef; box-shadow: 0 30px 60px -34px rgb(38 50 46 / 70%); scroll-margin-top: 5rem; }
+.pf-band::before { content: ''; position: absolute; z-index: -1; inset: -50% -10% auto 45%; height: 26rem; background: radial-gradient(closest-side, rgb(125 116 184 / 34%), transparent); }
+.pf-balance { display: grid; gap: 0.6rem; justify-items: start; }
+.pf-balance .eyebrow { color: rgb(246 244 239 / 65%); }
+.pf-big { font: 400 clamp(3.2rem, 2.5rem + 3vw, 4.6rem)/0.95 var(--display); letter-spacing: -0.05em; color: #fff; font-variant-numeric: tabular-nums; }
+.pf-split { display: flex; gap: 3px; width: 100%; max-width: 20rem; height: 8px; }
+.pf-split i { height: 100%; border-radius: 999px; }
+.pf-split .earned { background: #9dbcaf; }
+.pf-split .spent { background: #c9c3e6; }
+.pf-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font: 500 0.75rem var(--mono); }
+.pf-legend .earned { color: #b9d2c7; }
+.pf-legend .spent { color: #d9d4f0; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.pg-profile .pf-light { background: #e8efea; color: var(--forest); }
+.pg-profile .pf-light:hover { background: #fff; }
+.pg-profile .pf-ghost { background: transparent; color: #f6f4ef; border-color: rgb(246 244 239 / 35%); }
+.pg-profile .pf-ghost:hover { border-color: #f6f4ef; }
+.pf-trend { position: relative; margin: 0; display: grid; gap: 0.5rem; }
+.pf-trend svg { width: 100%; height: clamp(7rem, 5rem + 6vw, 10rem); overflow: visible; }
+.pf-line { fill: none; stroke: #b9d2c7; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pf-dot { position: absolute; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(157 188 175 / 40%); }
+.pf-trend figcaption { display: flex; justify-content: space-between; gap: 1rem; font: 500 0.6875rem var(--mono); color: rgb(246 244 239 / 55%); }
+
+/* ---------- badges, full width ---------- */
+.pf-badges { display: grid; gap: 1.25rem; }
+.pf-badges-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; }
+.pf-badges-head > div:first-child { display: grid; gap: 0.3rem; }
+.pf-badges-head h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem); }
+.pf-badges-score { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0.15rem 0.5rem; min-width: 11rem; }
+.pf-badges-score b { font: 400 2.2rem/1 var(--display); letter-spacing: -0.04em; color: var(--accent); }
+.pf-badges-score > span:not(.pf-badges-bar) { font-size: 0.875rem; color: var(--text-2); }
+.pf-badges-bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.pf-badges-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #8f9fd0); }
+.pf-badges ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+
+.pf-badge { display: grid; justify-items: center; align-content: start; gap: 0.7rem; padding: 1.4rem 1rem 1.2rem; border-radius: 16px; background: #fff; border: 1px solid var(--line); text-align: center; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s; }
+.pf-badge:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -24px rgb(43 48 46 / 40%); }
+.pf-medal { position: relative; display: grid; place-items: center; }
+.pf-badge .ring { --ring: 7.2rem; }
+.pf-badge .ring img { width: 82%; height: auto; border-radius: 50%; user-select: none; transition: filter 0.4s, opacity 0.4s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pf-badge:hover .ring img { transform: rotate(-6deg) scale(1.04); }
+.pf-badge-text { display: grid; gap: 0.2rem; }
+.pf-badge-text b { font: 400 1.15rem/1.2 var(--display); letter-spacing: -0.02em; }
+.pf-badge-text span { font-size: 0.8125rem; line-height: 1.4; color: var(--text-2); }
+.pf-badge-state { display: grid; gap: 0.5rem; justify-items: center; }
+.pf-badge-count { font: 500 0.75rem var(--mono); color: var(--accent-dark); }
+.pf-badge-done { padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--accent); font: 500 0.75rem var(--mono); color: #fff; }
+/* how to earn it: a quiet pill that fills with sage on hover */
+.pf-badge-how { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.95rem; border: 1px solid var(--accent-soft); border-radius: 999px; background: #fff; font: 500 0.8125rem var(--sans); color: var(--accent-dark); text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+.pf-badge-how span { transition: transform 0.25s; }
+.pf-badge-how:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pf-badge-how:hover span { transform: translateX(3px); }
+.pf-badge-how:active { transform: scale(0.96); }
+
+/* earned: the medal in full colour, a soft glow under it, one sheen across it */
+.pf-badge.earned { background: linear-gradient(180deg, var(--accent-tint), #fff 72%); border-color: rgb(74 117 102 / 22%); }
+.pf-badge.earned .ring { --ring-track: transparent; --ring-fill: transparent; }
+.pf-badge.earned .ring img { filter: drop-shadow(0 12px 14px rgb(38 50 46 / 35%)); }
+.pf-badge.earned .pf-medal::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 45%) 50%, transparent 65%) no-repeat; background-size: 250% 100%; background-position: 130% 0; animation: pf-sheen 1.4s 0.9s ease-out both; }
+@keyframes pf-sheen { to { background-position: -130% 0; } }
+/* on the way: the medal a little muted, the sage ring showing how far */
+.pf-badge.progress .ring { --ring-track: var(--accent-tint); --ring-fill: var(--accent); }
+.pf-badge.progress .ring img { filter: saturate(0.55) brightness(1.04); opacity: 0.9; }
+.pf-badge.progress:hover .ring img { filter: none; opacity: 1; }
+/* not yet: the same medal in grey, faded, with a dashed outline */
+.pf-badge.locked { background: var(--paper); border-style: dashed; border-color: var(--line-2); }
+.pf-badge.locked .ring { --ring-track: transparent; --ring-fill: transparent; }
+.pf-badge.locked .pf-medal::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 2px dashed var(--line-2); }
+.pf-badge.locked .ring img { filter: grayscale(1) contrast(0.85); opacity: 0.38; }
+.pf-badge.locked:hover .ring img { filter: grayscale(0.4); opacity: 0.7; }
+.pf-badge.locked .pf-badge-text b { color: var(--text-2); }
+.pf-badge.locked .pf-badge-text span { color: var(--text-3); }
+.pf-badge.locked .pf-badge-count { color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .pf-badge.earned .pf-medal::after { animation: none; opacity: 0; } }
+
+/* ---------- your library, your notifications ---------- */
+.pf-bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.pf-card { display: grid; gap: 0.85rem; padding: clamp(1.2rem, 1rem + 1vw, 1.6rem); border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.pf-card h2 { font-size: 1.35rem; }
+.pf-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.pf-group { margin-top: 0.3rem; font: 500 0.6875rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); }
+.pf-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.pf-tile { display: grid; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 12px; background: var(--accent-tint); border: 1px solid rgb(74 117 102 / 18%); text-decoration: none; color: var(--accent-dark); font-size: 0.8125rem; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s; }
+.pf-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -18px rgb(43 48 46 / 40%); }
+.pf-tile b { font: 400 2rem/1 var(--display); letter-spacing: -0.03em; color: var(--accent); }
+.pf-tile.lilac { background: var(--lilac-tint); border-color: #e3dff2; color: var(--lilac-ink); }
+.pf-tile.lilac b { color: var(--lilac); }
+.pf-unlocked { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.pf-unlocked li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.8rem 0.9rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+.pf-unlocked li > div { display: grid; gap: 0.2rem; min-width: 0; }
+.pf-src { font: 500 0.6875rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.pf-unlocked .qlink { font-weight: 500; }
+.pg-profile .pf-go { background: var(--accent); }
+.pg-profile .pf-go:hover:not(:disabled) { background: var(--accent-dark); }
+.pf-notices { list-style: none; margin: 0; padding: 0.3rem; display: grid; border-radius: 10px; background: var(--accent-tint); }
+.pf-notices a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.6rem 0.6rem; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9375rem; transition: background 0.2s; }
+.pf-notices a:hover { background: #fff; }
+.pf-new { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #fff; }
+.pf-saved { font: 500 0.75rem var(--mono); color: var(--accent-dark); }
+
+/* a switch: the checkbox stays for keyboards and screen readers, the track and knob are what you see */
+.pf-switch { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.75rem; cursor: pointer; }
+.pf-switch input { position: absolute; opacity: 0; width: 2.4rem; height: 1.4rem; margin: 0; cursor: pointer; }
+.pf-track { display: flex; align-items: center; width: 2.4rem; height: 1.4rem; padding: 0.15rem; border-radius: 999px; background: var(--line-2); transition: background 0.25s; }
+.pf-knob { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 25%); }
+.pf-switch input:checked + .pf-track { justify-content: flex-end; background: var(--accent); }
+.pf-switch input:focus-visible + .pf-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pf-switch-text { display: grid; gap: 0.15rem; font-size: 0.9375rem; padding-top: 0.05rem; }
+.pf-switch-text span { font-size: 0.75rem; color: var(--text-3); }
+
+@media (max-width: 960px) {
+  .pf-badges ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pf-band, .pf-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .pf-head { grid-template-columns: auto minmax(0, 1fr); }
+  .pf-signout { grid-column: 1 / -1; }
+  .pf-badges ul { gap: 0.6rem; }
+  .pf-badge { padding: 1.1rem 0.7rem 1rem; }
+  .pf-badge .ring { --ring: 5.6rem; }
+}
